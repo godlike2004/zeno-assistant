@@ -13,8 +13,6 @@ Say **"Hey Zeno"**. It listens, thinks, acts and talks back, while a glowing HUD
 ![Tests](https://img.shields.io/badge/tests-87%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-<img src="docs/images/hud-processing.png" alt="ZENO HUD while processing a request" width="820">
-
 <!-- Record the demo (see docs/demo_script.md), save it as docs/demo.gif, then uncomment: -->
 <!-- ![ZENO demo](docs/demo.gif) -->
 
