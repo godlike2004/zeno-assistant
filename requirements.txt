@@ -1,0 +1,28 @@
+# ZENO core requirements. Optional extras live in requirements-optional.txt.
+
+# --- light ---
+anthropic>=0.40
+python-dotenv>=1.0
+pyyaml>=6.0
+numpy>=1.26
+sounddevice>=0.4.7
+edge-tts>=6.1
+miniaudio>=1.60
+pyttsx3>=2.90
+
+# --- local speech-to-text (the heavy part: downloads a small Whisper model on first run) ---
+faster-whisper>=1.0
+
+# --- tools ---
+ddgs>=9.0                                                    # web search
+pycaw>=20240210; sys_platform == "win32"                     # exact volume control
+comtypes>=1.4; sys_platform == "win32"
+screen-brightness-control>=0.20                              # brightness (laptop displays)
+pillow>=10.0                                                 # screenshots / vision
+pyperclip>=1.8                                               # clipboard (only when you ask)
+tzdata>=2024.1                                               # time zones on Windows
+certifi>=2024.0                                              # TLS root certificates for web tools
+
+# --- HUD ---
+PyQt6>=6.6
+psutil>=5.9

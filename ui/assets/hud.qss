@@ -1,0 +1,31 @@
+/* ZENO HUD theme: cyan / blue on deep navy */
+QMainWindow, #root { background-color: #040a14; }
+QLabel { color: #9fdcf0; font-family: "Segoe UI"; }
+#title { color: #00e5ff; }
+#status { color: #4fb8d8; font-size: 12px; letter-spacing: 4px; font-weight: bold; }
+#sectionTitle { color: #2a8fb0; font-size: 11px; letter-spacing: 3px; font-weight: bold; }
+#statName { color: #4fb8d8; font-size: 11px; font-weight: bold; }
+#statVal { color: #bff6ff; font-size: 11px; }
+
+QProgressBar { background: #0a1a2c; border: 1px solid #0f3550; border-radius: 4px; }
+QProgressBar::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #0070e0, stop:1 #00e5ff); border-radius: 3px; }
+
+#transcript { background: #07111f; border: 1px solid #0f3550; border-radius: 8px; padding: 8px;
+              color: #bff6ff; font-family: "Segoe UI"; font-size: 13px; }
+QScrollBar:vertical { background: #07111f; width: 8px; }
+QScrollBar::handle:vertical { background: #12506f; border-radius: 4px; min-height: 24px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+
+QPushButton { background: #08213a; color: #7fe9ff; border: 1px solid #0b5a7e; border-radius: 6px;
+              padding: 8px 12px; font-weight: bold; letter-spacing: 1px; }
+QPushButton:hover { background: #0c3354; border-color: #00e5ff; }
+QPushButton:checked { background: #00536e; color: #ffffff; border-color: #00e5ff; }
+
+QLineEdit { background: #07111f; color: #e6faff; border: 1px solid #0b5a7e; border-radius: 6px; padding: 8px; font-size: 13px; }
+QLineEdit:focus { border-color: #00e5ff; }
+
+#chip { background: #07111f; color: #35576b; border: 1px solid #0f3550; border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: bold; }
+#chip[active="true"] { background: #3a0f1a; color: #ff6b81; border-color: #ff3b5c; }
+#chip[kind="privacy"][active="true"] { background: #3a2a08; color: #ffc65a; border-color: #ffb454; }
+QMenu { background: #07111f; color: #bff6ff; border: 1px solid #0b5a7e; }
+QMenu::item:selected { background: #0c3354; }

@@ -1,0 +1,101 @@
+# ZENO configuration. Secrets (ANTHROPIC_API_KEY) live in .env, never here.
+
+user:
+  name: Harshit            # what Zeno calls you
+
+brain:
+  provider: ollama         # claude | ollama (ollama = free, local, nothing leaves your PC)
+
+ollama:
+  model: llama3.1:8b       # tool-capable local model (plain llama3 cannot use tools)
+  host: http://127.0.0.1:11434
+
+claude:
+  model: claude-sonnet-5-5
+  max_tokens: 400          # keep replies short and snappy
+  history_turns: 10        # recent user/assistant exchanges sent to Claude
+
+wake:
+  enabled: true
+  phrases: ["zeno", "hey zeno"]   # any of these wakes Zeno
+  sensitivity: 0.6                # 0..1, higher = triggers more easily (more false positives)
+  model: tiny.en                  # small local Whisper model used only for wake-word spotting
+  ignore: ["zero", "hero"]        # near-miss words that must never trigger
+
+audio:
+  sample_rate: 16000
+  silence_seconds: 0.9      # silence that ends your utterance
+  max_utterance_seconds: 20
+  listen_timeout_seconds: 7 # how long Zeno waits for you to start speaking after waking
+  energy_threshold: null    # null = auto-calibrate to room noise
+
+stt:
+  model: base.en            # faster-whisper model size (runs locally)
+  language: en
+  device: cpu
+  compute_type: int8
+  # SpeechRecognition's Google backend uploads audio. Keep false to honour "audio never leaves the PC".
+  # When false, the fallback is the offline PocketSphinx engine.
+  allow_online_fallback: false
+
+tts:
+  engine: edge            # edge (natural voice, text goes to Microsoft's TTS service) | offline (pyttsx3)
+  voice: en-GB-RyanNeural # natural male voice
+  rate: "+5%"
+  fallback_offline: true  # use pyttsx3 if edge-tts fails (e.g. no internet)
+
+location:
+  city: ""                 # default city for weather, e.g. "Jaipur". Empty = Zeno asks.
+
+news:
+  feed: https://feeds.bbci.co.uk/news/rss.xml
+
+# ---- Tool permissions (whitelists) ----
+files:
+  workspace: zeno_workspace      # notes and screenshots live here
+  allowed_folders:               # the ONLY folders file tools can read (relative = inside the project)
+    - zeno_workspace
+  max_chars: 20000
+  # Always blocked, even inside allowed folders: .ssh, .env, browser profiles, password/credential/bank/ID-like names.
+
+apps:
+  allowed:                       # name: executable. Zeno can open/close ONLY these.
+    notepad: notepad.exe
+    calculator: calc.exe
+    paint: mspaint.exe
+    file explorer: explorer.exe
+    chrome: chrome.exe
+    edge: msedge.exe
+    # spotify: spotify.exe
+    # vscode: Code.exe
+
+websites:
+  shortcuts:                     # opens without asking; any other site needs your confirmation
+    youtube: https://www.youtube.com
+    google: https://www.google.com
+    gmail: https://mail.google.com
+    github: https://github.com
+    maps: https://maps.google.com
+    whatsapp: https://web.whatsapp.com
+    wikipedia: https://www.wikipedia.org
+
+memory:
+  persistent: true               # remember facts/preferences you ask for, in a local SQLite file
+
+vision:                          # only when you ask Zeno to look at the screen or the webcam
+  enabled: true
+  provider: auto                 # auto = same as the brain | claude | ollama
+  ollama_model: llava:7b         # local vision model (run: ollama pull llava:7b); the image never leaves your PC
+  # claude_model:                # defaults to claude.model
+  max_tokens: 400
+
+data:
+  reminders: data/reminders.json
+  memory_db: data/zeno.db
+
+privacy:
+  audit_log: logs/audit.jsonl
+
+logging:
+  file: logs/zeno.log
+  level: INFO

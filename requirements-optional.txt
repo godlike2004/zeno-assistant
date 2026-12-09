@@ -1,0 +1,8 @@
+# Optional extras. Install with: pip install -r requirements-optional.txt
+
+# Webcam vision ("Zeno, look through the camera"), about 50 MB
+opencv-python-headless>=4.9
+
+# Offline speech-recognition fallback if faster-whisper can't run on your machine
+SpeechRecognition>=3.10
+pocketsphinx>=5.0

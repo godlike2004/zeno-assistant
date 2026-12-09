@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+logs/
+data/
+*.db
+*.sqlite*
+zeno_workspace/
+screenshots/
+*.wav
+*.mp3
+.pytest_cache/
