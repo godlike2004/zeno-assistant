@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/zeno-banner.png" alt="ZENO: a privacy-first voice assistant for Windows" width="100%">
+
 # ⚡ ZENO
 
 ### A privacy-first voice assistant for Windows
