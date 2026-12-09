@@ -1,178 +1,199 @@
-# ZENO
+<div align="center">
 
-A privacy-first AI desktop assistant for Windows. Say **"Zeno"** or **"Hey Zeno"**, speak a request, and Zeno answers out loud while a cyan HUD pulses with your voice.
+# ⚡ ZENO
 
-- **Brain:** a local Ollama model (free, nothing leaves your PC) or the Claude API.
-- **Ears:** speech-to-text runs locally (faster-whisper). Raw audio is never sent or saved.
-- **Voice:** natural male voice via edge-tts, with an offline fallback.
-- **Hands:** a whitelisted set of tools: apps, web, weather, music, volume, files in one folder, timers, notes, email/WhatsApp drafts, screen and webcam vision.
-- **Memory:** remembers facts you ask it to keep, in a local SQLite file.
+### A privacy-first voice assistant for Windows
 
-## Quick start
+Say **"Hey Zeno"**. It listens, thinks, acts and talks back, while a glowing HUD pulses with your voice.
 
-1. Install **Python 3.11+** (python.org).
-2. Pick a brain:
-   - **Local (default):** install [Ollama](https://ollama.com), then `ollama pull llama3.1:8b`. Plain `llama3` can't use tools.
-   - **Claude:** set `brain.provider: claude` in `config.yaml`, and put your key in `.env` (`ANTHROPIC_API_KEY=...`).
-3. Double-click **`run.bat`** (or `./run.sh` on macOS/Linux). On first run it creates `.venv`, asks before installing the dependencies (a few hundred MB), and starts Zeno.
-4. In Windows **Settings > Privacy & security > Microphone**, allow microphone access, including for desktop apps.
-5. Edit `config.yaml`: set `user.name`, and optionally `location.city`.
+![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)
+![Brain](https://img.shields.io/badge/brain-Ollama%20%7C%20Claude-00C2FF)
+![Privacy](https://img.shields.io/badge/privacy-local--first-2ea44f)
+![Tests](https://img.shields.io/badge/tests-87%20passing-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-blue)
 
-Check your setup any time with `run.bat --check`. It lists missing packages, whether Ollama and the model are present, mic permission and more.
+<!-- Record the demo (see docs/demo_script.md), save it as docs/demo.gif, then uncomment: -->
+<!-- ![ZENO demo](docs/demo.gif) -->
 
-The first request after starting is slow (about 40 s on CPU) while the local model loads. After that, replies take a few seconds.
+</div>
 
-### Run modes
+---
 
-| Command | What you get |
+## ✨ Why ZENO?
+
+Most voice assistants send your life to the cloud. ZENO is built the other way round.
+
+| | |
 |---|---|
-| `run.bat` | HUD window + voice (the default) |
-| `run.bat --no-ui` | voice in the terminal |
-| `run.bat --text` | typing in the terminal, no microphone |
-| `run.bat --no-tts` | don't speak replies |
-| `run.bat --check` | health report, then exit |
-| `run.bat --config other.yaml` | use a different config |
+| 🔒 **Local-first** | Speech-to-text runs on your PC. Raw audio is never sent or saved. With a local Ollama model, nothing you say leaves your machine. |
+| 🧠 **Your choice of brain** | A free local model through **Ollama**, or the **Claude API** for stronger replies. Switch with one line in `config.yaml`. |
+| 🛡️ **Safe by design** | Whitelisted apps and folders, confirmation before risky actions, no shell access, and defences against prompt injection. |
+| 🎛️ **Looks the part** | A custom-painted PyQt6 HUD with an audio-reactive core, live transcript, system stats and sensor indicators. |
+| 🔍 **Auditable** | A local audit log records the type, size and destination of everything sent to the brain, never the content. |
 
-## Using Zeno
+## 🧩 How it works
 
-Say "Zeno, ..." followed by your request. If you only say "Zeno", it replies "Yes?" and listens.
+```mermaid
+flowchart LR
+    A["🎙️ Wake word<br/>'Zeno' (local)"] --> B["📝 Speech-to-text<br/>faster-whisper (local)"]
+    B --> C["🧠 Brain<br/>Ollama or Claude"]
+    C --> D["🛠️ Tool registry<br/>privacy, confirmation, audit"]
+    D --> C
+    C --> E["🔊 Text-to-speech<br/>edge-tts or offline"]
+    E --> F["💠 HUD"]
+```
+
+Replies stream sentence by sentence, so ZENO starts speaking before the full answer is ready.
+
+## 🗣️ What can it do?
 
 | Try saying | What happens |
 |---|---|
-| "What time is it in Tokyo?" | time zone lookup |
-| "Weather in Jaipur" / "daily briefing" | weather, headlines, reminders, notes |
-| "Open Notepad" / "close Notepad" | only apps listed in `apps.allowed`; closing asks first |
-| "Open YouTube" / "play lo-fi on YouTube" | known sites open directly, others ask first |
-| "Set a timer for ten minutes" / "remind me at 6:30 to call mum" | timers and reminders survive restarts |
-| "Take a note: buy milk" / "read my notes" | saved in `zeno_workspace/notes.md` |
-| "Volume to 30" / "mute" / "brightness up" | system controls |
-| "Pause the music" / "next track" | media keys |
-| "What's in todo.txt?" | reads files in `zeno_workspace` only |
-| "Draft an email to ..." | opens a draft in your mail app; **you** press Send |
-| "Remember my favourite music is lo-fi" | saved to local memory |
-| "What do you remember about me?" | lists saved facts |
-| "Look at my screen" / "look through the camera" | one capture, only on request (see Vision) |
-| "Privacy mode on" / "off" | blocks files, clipboard, screen and camera |
-| "Chat mode" / "voice mode" | type instead of talk (mic is paused) / back to voice |
-| "Forget everything" | wipes conversation history and saved memory, after confirmation |
-| "Goodbye" | quits |
+| "What time is it in Tokyo?" | Time zone lookup |
+| "Weather in Jaipur" / "Daily briefing" | Weather, headlines, reminders and notes |
+| "Open Notepad" | Opens whitelisted apps only |
+| "Play lo-fi on YouTube" | Opens YouTube and plays the result |
+| "Set a timer for ten minutes" | Timers and reminders that survive restarts |
+| "Take a note: buy milk" | Saved to `zeno_workspace/notes.md` |
+| "Volume to 30" / "Pause the music" | System volume, brightness and media keys |
+| "What's in todo.txt?" | Reads files in allowed folders only |
+| "Draft an email to ..." | Opens a draft in your mail app. **You** press Send |
+| "Remember my favourite music is lo-fi" | Saved to local memory |
+| "Look at my screen" | One capture, only when you ask |
+| "Privacy mode on" | Blocks files, clipboard, screen and camera |
+| "Forget everything" | Wipes history and memory after confirmation |
 
-### The HUD
+**28 tools** in total, all registered in [`tools/`](tools). See the [full guide](docs/GUIDE.md) for every command.
 
-- A glowing core: breathes when idle, pulses with your voice while listening, spins while thinking, moves with its voice while speaking.
-- Live transcript, CPU / RAM / battery stats.
-- **Indicator chips:** MIC, SCREEN and CAMERA light up red whenever that sensor is in use, and PRIVACY lights up when privacy mode is on.
-- Buttons: CHAT MODE, PRIVACY, STOP (cuts off speech). Closing the window minimises Zeno to the system tray; the tray menu has show/hide, chat mode, privacy mode and quit.
+## 🚀 Quick start
 
-### Vision
+**1. Install Python 3.11+** from [python.org](https://www.python.org/downloads/).
 
-Vision is **manual only**: Zeno never watches your screen or camera in the background.
+**2. Pick a brain**
 
-- It captures one image when you ask, shrinks it, and holds it in memory only. It is never written to disk.
-- The SCREEN or CAMERA chip stays lit for the whole capture and analysis.
-- If the image would go to Claude, Zeno asks first. The camera always asks first.
-- Locally: `ollama pull llava:7b` (about 4.7 GB) keeps images on your PC. Webcam support needs `pip install -r requirements-optional.txt` (OpenCV).
-- Privacy mode blocks both.
+- **Local and free (default):** install [Ollama](https://ollama.com), then run:
+  ```
+  ollama pull llama3.1:8b
+  ```
+- **Claude:** set `brain.provider: claude` in `config.yaml`, copy `.env.example` to `.env`, and add your `ANTHROPIC_API_KEY`.
 
-## What data leaves your PC
+**3. Run it**
 
-This is the complete list. Everything else stays on your machine.
+```
+run.bat
+```
+
+On first run it creates a virtual environment, asks before installing dependencies, and starts ZENO.
+
+**4. Allow the microphone:** Windows Settings → Privacy & security → Microphone (including for desktop apps).
+
+**5. Make it yours:** edit `config.yaml` to set `user.name` and `location.city`.
+
+Check your setup any time with `run.bat --check`.
+
+> ⏱️ The first request takes about 40 seconds while the local model loads. After that, replies take a few seconds.
+
+<details>
+<summary><b>Run modes</b></summary>
+
+| Command | What you get |
+|---|---|
+| `run.bat` | HUD window and voice (default) |
+| `run.bat --no-ui` | Voice in the terminal |
+| `run.bat --text` | Typing in the terminal, no microphone |
+| `run.bat --no-tts` | Don't speak replies |
+| `run.bat --check` | Health report, then exit |
+| `run.bat --config other.yaml` | Use a different config |
+
+</details>
+
+## 🔐 What leaves your PC
 
 | What | Where it goes | When |
 |---|---|---|
-| **Your transcribed request**, the last few turns of chat (default 10), remembered facts, and results from tools you triggered | The **brain**: your local Ollama (stays on the PC) **or** the Claude API | Every request. With `brain.provider: ollama` nothing here leaves your PC. |
-| **Reply text** (what Zeno says) | Microsoft's edge-tts service, to synthesise the voice | Each spoken reply. Set `tts.engine: offline` to keep speech fully local. |
-| **A screenshot or webcam photo** (shrunk JPEG) | The vision model: local Ollama, or Claude if that's your provider | Only when you ask Zeno to look, and Zeno asks first before sending to Claude (always for the camera). |
-| **Search terms, city names, URLs** | DuckDuckGo (web search), Open-Meteo (weather), the news feed in `news.feed`, YouTube (music search), and any page you ask Zeno to read | Only when you ask for that tool. |
-| **Contents of one file** | The brain | Only when you ask Zeno to read a file in an allowed folder. Blocked in privacy mode. |
+| Your request, recent chat, remembered facts, tool results | Your **local Ollama** (stays on the PC) **or** the Claude API | Every request. With Ollama, nothing here leaves your PC. |
+| Reply text | Microsoft's edge-tts service | Each spoken reply. Set `tts.engine: offline` to keep speech fully local. |
+| A screenshot or webcam photo | The vision model: local, or Claude if that's your brain | Only when you ask, and ZENO asks first before sending to Claude. |
+| Search terms, city names, URLs | DuckDuckGo, Open-Meteo, the news feed, YouTube | Only when you use that tool. |
 
-### What never leaves your PC
+**Never leaves your PC:** raw audio, wake-word listening, your files (except one you ask ZENO to read), clipboard and screenshots (unless you ask), your API key, and the memory database and logs.
 
-- **Raw audio.** It is transcribed locally by Whisper, then discarded. It is never saved or sent.
-- **Wake-word listening.** A tiny local model checks for "Zeno". Nothing is transmitted until you've said it.
-- **Your files**, except a file you explicitly ask Zeno to read. There is no read-any-file tool: file tools only see the folders in `files.allowed_folders` (default: just `zeno_workspace`). Always blocked, even inside allowed folders: `.ssh`, `.env`, browser profiles, and password / credential / banking / ID-like names.
-- **Clipboard and screenshots**, unless you ask.
-- **Your API key.** It lives in `.env` only. It is scrubbed from every log line, including tracebacks.
-- **The memory database, logs and audit log.** They stay in `data/` and `logs/`, which are git-ignored.
-
-### Check it yourself
-
-Zeno keeps a local **audit log** at `logs/audit.jsonl` recording the *type and size* (never the content) of everything sent to the brain, for example:
+Verify it yourself. `logs/audit.jsonl` records every send:
 
 ```json
 {"ts": "2026-12-09T17:41:19+00:00", "type": "image:screen", "size": 15027, "unit": "bytes", "to": "ollama_local"}
 ```
 
-`"to"` is `ollama_local` or `claude_api`. Reading `logs/audit.jsonl` shows exactly what a session sent, and where.
+## 🛡️ Security by design
 
-## Security model
+- **One choke point.** Every tool call goes through a single registry that applies privacy mode, confirmations and auditing, whatever the model asks for.
+- **Whitelists, not blacklists.** Apps, folders and sites come from `config.yaml`. There is no shell tool.
+- **Confirmation first** for anything destructive or outward-facing. ZENO never sends a message itself; it opens a draft.
+- **Prompt-injection defence.** Web pages, files, clipboard and on-screen text are treated as untrusted data. After reading any of it, every side-effect tool asks you first.
+- **Safe file access.** Paths are checked against symlinks and `..`. `.ssh`, `.env`, browser profiles and password, banking and ID-like names are always blocked.
+- **Safe web access.** Fetches refuse private, loopback and link-local addresses.
+- **Secrets stay secret.** The API key is scrubbed from logs, and memory refuses passwords, PINs, keys and ID numbers.
+- **Visible sensors.** MIC, SCREEN and CAMERA chips light up in the HUD whenever a sensor is in use.
 
-- **One choke point.** Every tool call passes through a registry that applies privacy mode, confirmations, auditing and untrusted-content handling, whatever the model asks for.
-- **Whitelists, not blacklists.** Apps come from `apps.allowed`. Folders come from `files.allowed_folders`. Websites outside `websites.shortcuts` need your confirmation. There is no shell tool, and Zeno cannot run arbitrary commands.
-- **Confirmation before anything destructive or outward-facing:** closing apps, opening unknown sites, drafting messages, the camera, and sending a screen image to Claude. Zeno never sends messages itself; it opens a draft and you press Send. Confirm by voice ("yes" / "no") or by typing in chat mode.
-- **Untrusted content is data.** Web pages, files, clipboard, news, and text seen on screen are wrapped as untrusted. If any was read during a request, every side-effect tool (open, close, play, remember, look...) asks for confirmation. Zeno tells you when content appears to contain instructions. Web fetches refuse private, loopback and link-local addresses (SSRF protection).
-- **Privacy mode** (voice or button) disables file, clipboard, screenshot and camera tools. Say "privacy mode off" to re-enable.
-- **Memory refuses secrets.** Passwords, PINs, API keys and ID numbers are never stored.
-- **Forget everything** wipes history and the SQLite file (rows are overwritten and the file compacted).
+## ⚙️ Configuration
 
-### Known limits
-
-- A local 8B model sometimes words replies oddly after a tool runs (the action itself is correct). Claude is noticeably better at this.
-- edge-tts is an online service: the *text of replies* reaches Microsoft unless you switch to `tts.engine: offline`.
-- Wake-word detection is keyword spotting with Whisper, so it can false-trigger on similar words. Lower `wake.sensitivity` to reduce that.
-- Developed and tested on Windows 11. `run.sh` exists, but volume, brightness, app control and the microphone-permission check are Windows-specific.
-
-## Configuration
-
-Everything is in `config.yaml` (commented). The important parts:
+Everything lives in the commented [`config.yaml`](config.yaml).
 
 | Setting | Purpose |
 |---|---|
 | `brain.provider` | `ollama` (local) or `claude` |
-| `ollama.model`, `claude.model` | which model to use |
-| `wake.phrases`, `wake.sensitivity` | wake words and how eagerly they trigger |
-| `stt.model` | Whisper size (`base.en` is a good default; `small.en` is more accurate and slower) |
-| `tts.engine`, `tts.voice` | `edge` (natural) or `offline`; any edge-tts voice name |
-| `files.allowed_folders` | the only folders file tools can read |
-| `apps.allowed` | apps Zeno may open and close (name: executable) |
-| `websites.shortcuts` | sites that open without asking |
-| `vision.*` | enable vision, choose provider and local model |
-| `memory.persistent` | turn the SQLite memory off entirely |
-| `privacy.audit_log`, `logging.*` | log locations and level |
+| `wake.phrases`, `wake.sensitivity` | Wake words and how eagerly they trigger |
+| `stt.model` | Whisper size (`base.en` default, `small.en` is more accurate) |
+| `tts.engine`, `tts.voice` | `edge` (natural) or `offline` |
+| `files.allowed_folders` | The only folders file tools can read |
+| `apps.allowed` | Apps ZENO may open and close |
+| `vision.*` | Vision provider and local model |
+| `memory.persistent` | Turn local memory on or off |
 
-## Project layout
+## 🗂️ Project structure
 
 ```
 main.py            entry point and run modes
-run.bat / run.sh   one-command launchers (create .venv, install, run)
-config.yaml        all settings        .env  API key (git-ignored)
-core/              brain, audio, STT, wake word, TTS, memory store, vision, privacy, audit, doctor
-tools/             registry (the choke point) + apps, web, media, system, files, productivity, comms, memory, vision
+run.bat / run.sh   one-command launchers
+config.yaml        all settings
+core/              brain, audio, STT, wake word, TTS, memory, vision, privacy, audit, doctor
+tools/             the registry plus apps, web, media, system, files, productivity, comms, memory, vision
 ui/                console UI and the PyQt6 HUD
 tests/             unit and integration tests
-docs/              demo script
+docs/              full guide and demo script
 ```
 
-## Development
+## 🧪 Tests
 
 ```
 .venv\Scripts\python -m unittest discover -s tests -t .
 ```
 
-Tests use fakes for the model, network, camera and microphone, so they need no API key, Ollama or hardware.
+87 tests use fakes for the model, network, camera and microphone, so they need no API key, Ollama or hardware.
 
-## Troubleshooting
+## ⚠️ Known limitations
 
-| Problem | Fix |
-|---|---|
-| `run.bat --check` shows problems | follow the message on each line |
-| Zeno doesn't hear me | Windows Settings > Privacy & security > Microphone: allow access (and "desktop apps"); check the right input device is default |
-| Zeno mishears "Zeno" | raise `wake.sensitivity` slightly, or use `stt.model: small.en` |
-| "I can't reach Ollama" | start Ollama (`ollama serve`) and make sure the model is pulled |
-| First answer takes ~40 s | the local model is loading; later answers are quick |
-| Weather says no city | set `location.city`, or say "remember my home city is ..." |
-| Vision says no model | `ollama pull llava:7b` (or use `brain.provider: claude`) |
-| Camera says OpenCV missing | `pip install -r requirements-optional.txt` |
-| Something crashed | see `logs/zeno.log` (it never records your speech, Zeno's replies, audio or API keys) |
+- Wake-word detection is keyword spotting, so it can trigger on similar-sounding words. Lower `wake.sensitivity` to reduce this.
+- A local 8B model sometimes words replies oddly after running a tool. The action is correct, and Claude is better at this.
+- Tested on Windows 11. Volume, brightness, app control and the microphone check are Windows-specific, and `run.sh` is untested.
+- edge-tts is an online service. Use `tts.engine: offline` for fully local speech.
 
-A scripted walkthrough for recording a demo GIF is in [docs/demo_script.md](docs/demo_script.md).
+## 📚 More docs
+
+- [Full guide](docs/GUIDE.md): every command, the HUD, vision, troubleshooting
+- [Demo script](docs/demo_script.md): record your own demo GIF
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. Please run the test suite before opening a PR, and never commit `.env`, `data/`, `logs/` or `zeno_workspace/`.
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
+
+<div align="center">
+
+Built by **Harshit Singh Rathore** ([@godlike2004](https://github.com/godlike2004))
+
+</div>
