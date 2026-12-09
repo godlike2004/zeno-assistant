@@ -2,8 +2,6 @@
 
 <img src="docs/images/zeno-banner.png" alt="ZENO: a privacy-first voice assistant for Windows" width="100%">
 
-# ⚡ ZENO
-
 ### A privacy-first voice assistant for Windows
 
 Say **"Hey Zeno"**. It listens, thinks, acts and talks back, while a glowing HUD pulses with your voice.
