@@ -13,6 +13,8 @@ Say **"Hey Zeno"**. It listens, thinks, acts and talks back, while a glowing HUD
 ![Tests](https://img.shields.io/badge/tests-87%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
+<img src="docs/images/hud-processing.png" alt="ZENO HUD while processing a request" width="820">
+
 <!-- Record the demo (see docs/demo_script.md), save it as docs/demo.gif, then uncomment: -->
 <!-- ![ZENO demo](docs/demo.gif) -->
 
@@ -31,6 +33,21 @@ Most voice assistants send your life to the cloud. ZENO is built the other way r
 | 🛡️ **Safe by design** | Whitelisted apps and folders, confirmation before risky actions, no shell access, and defences against prompt injection. |
 | 🎛️ **Looks the part** | A custom-painted PyQt6 HUD with an audio-reactive core, live transcript, system stats and sensor indicators. |
 | 🔍 **Auditable** | A local audit log records the type, size and destination of everything sent to the brain, never the content. |
+
+## 🖼️ Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/hud-mic-active.png" alt="ZENO standby with the MIC indicator lit"><br>
+      <sub><b>Live transcript and sensor indicators.</b> The MIC chip lights up whenever the microphone is in use.</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/hud-chat-mode.png" alt="ZENO in chat mode with a typed question"><br>
+      <sub><b>Chat mode.</b> Type instead of talk. The microphone is paused.</sub>
+    </td>
+  </tr>
+</table>
 
 ## 🧩 How it works
 
